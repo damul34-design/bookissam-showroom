@@ -170,6 +170,42 @@ img{max-width:100%}
 .chcard:hover{background:var(--ink);color:var(--ground)}
 .chcard:hover .k,.chcard:hover .m{color:var(--ground);opacity:.84}
 .chmore{margin:12px 0 0;font-size:.83rem;line-height:1.55;color:var(--ink2);word-break:keep-all}
+.chmore a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.chlinks{display:flex;flex-wrap:wrap;align-items:center;gap:0 15px;margin:8px 0 0;font-size:.84rem;line-height:1.5}
+.chlinks-k{font-weight:700;color:var(--ink2)}
+.chlinks a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;word-break:keep-all}
+.chlinks a svg{flex:none;width:11px;height:11px}
+
+/* 부교재 기출·맞춤 서비스 */
+.svcgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}
+@media (min-width:760px){.svcgrid{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:16px}}
+.svc{display:flex;flex-direction:column;min-width:0;padding:16px 16px 15px;border:1.5px solid var(--ink);background:var(--ground)}
+@media (min-width:760px){.svc{padding:20px 20px 18px}}
+.svc-k{margin:0;font-size:.76rem;font-weight:700;line-height:1.4;color:var(--ink2);letter-spacing:.01em;word-break:keep-all}
+.svc-k .new{display:inline-block;margin-right:5px;padding:2px 6px 1px;background:var(--accent);color:var(--ground);font-family:var(--num);font-weight:600;font-size:.94em;letter-spacing:.06em;line-height:1.35}
+.svc-t{margin:7px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(1.16rem,4.4vw,1.42rem);line-height:1.26;letter-spacing:-.005em;word-break:keep-all}
+.svc-d{margin:7px 0 0;font-size:.86rem;line-height:1.58;color:var(--ink2);word-break:keep-all}
+.svc-list{margin:12px 0 0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.svc-list li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--hair)}
+.svc-list .n{min-width:0;font-size:.9rem;font-weight:700;line-height:1.42;word-break:keep-all}
+.svc-list .n small{display:block;margin-top:2px;font-size:.78rem;font-weight:500;color:var(--ink2);line-height:1.45;word-break:keep-all}
+.svc-list .p{flex:none;font-size:.92rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.svc-list .p.free{color:var(--accent)}
+.svc-items{margin:12px 0 0;padding:0;list-style:none;counter-reset:si;border-top:1.5px solid var(--ink)}
+.svc-items li{counter-increment:si;position:relative;padding:11px 0 11px 30px;border-bottom:1px solid var(--hair)}
+.svc-items li::before{content:counter(si,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:var(--num);font-size:1rem;font-weight:600;letter-spacing:.05em;color:var(--accent);line-height:1.35}
+.svc-items b{display:block;font-size:.94rem;font-weight:800;line-height:1.4}
+.svc-items span{display:block;margin-top:3px;font-size:.84rem;line-height:1.56;color:var(--ink2);word-break:keep-all}
+.svc-links{display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 0;padding-top:14px}
+.svc-link{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 12px;border:1.5px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);font-size:.82rem;font-weight:700;text-decoration:none;word-break:keep-all}
+.svc-link svg{flex:none;width:12px;height:12px}
+.svc-link.all{background:var(--ink);color:var(--ground)}
+@media (hover:hover){.svc-link:hover{background:var(--ink);color:var(--ground)}.svc-link.all:hover{opacity:.86}}
+@media (max-width:519px){.sec-svc .sec-head h2{font-size:clamp(1.2rem,5.4vw,1.5rem)}}
+#svcTitle{scroll-margin-top:148px}
+.news-new{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--hair);font-size:.82rem;line-height:1.55;word-break:keep-all}
+.news-new .nb{flex:none;display:inline-block;padding:2px 6px 1px;background:var(--accent);color:var(--ground);font-family:var(--num);font-weight:600;font-size:.9em;letter-spacing:.06em;line-height:1.4}
+.news-new a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
 .foot{margin-top:64px;padding:24px 0 calc(40px + env(safe-area-inset-bottom));border-top:2px solid var(--ink);display:flex;flex-direction:column;gap:9px}
 .foot .flogo{align-self:flex-start;line-height:0}
 .foot .flogo img{display:block;height:26px;width:auto}
@@ -376,7 +412,8 @@ img{max-width:100%}
       <a class="news-link buy" href="https://www.latpeed.com/products/k3rYU" target="_blank" rel="noopener noreferrer">래피드에서 구매하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
       <a class="news-link buy" href="https://www.groble.im/products/pen939" target="_blank" rel="noopener noreferrer">그로블에서 구매하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
     </div>
-    <p class="news-existing">다른 권도 순차 오픈됩니다. 기존 판매처 — 크몽 성림미디어콘텐츠 · 네이버 카페(<a href="https://cafe.naver.com/bugissam" target="_blank" rel="noopener noreferrer">cafe.naver.com/bugissam</a>)</p>
+    <p class="news-existing">다른 권도 순차 오픈됩니다. 기존 판매처 — 크몽 <a href="https://kmong.com/@성림미디어콘텐츠" target="_blank" rel="noopener noreferrer">성림미디어콘텐츠</a> · 네이버 카페(<a href="https://cafe.naver.com/bugissam" target="_blank" rel="noopener noreferrer">cafe.naver.com/bugissam</a>)</p>
+    <p class="news-new"><span class="nb" aria-hidden="true">NEW</span><span><a href="#svcTitle"><b>수특 라이트 · 올림포스 1·2 기출모음</b></a> 판매 시작 (각 5,000원) · 2025 고1·고2 학평 기출은 <a href="https://cafe.naver.com/bugissam" target="_blank" rel="noopener noreferrer">카페 「무료 자료실」</a>에 무료 공개 중</span></p>
   </section>
 
   <div class="toolbar" id="toolbar">
@@ -407,6 +444,42 @@ img{max-width:100%}
       <ul class="glist" id="glist"></ul>
     </section>
 
+    <section class="sec sec-svc" aria-labelledby="svcTitle">
+      <div class="sec-head">
+        <h2 id="svcTitle">부교재 기출 &amp; 맞춤 서비스</h2>
+        <p class="side">2027.01 새 소식</p>
+      </div>
+      <div class="svcgrid">
+        <article class="svc" aria-labelledby="svcExamT">
+          <p class="svc-k"><span class="new" aria-hidden="true">NEW</span>부교재 기출모음 · 2027.01 판매 시작</p>
+          <h3 class="svc-t" id="svcExamT">수특 라이트 · 올림포스 1·2 기출모음</h3>
+          <p class="svc-d">학교 내신에 나온 기출을 부교재 지문별로 모았습니다. 문항수와 해설까지 담았습니다.</p>
+          <ul class="svc-list">
+            <li><span class="n">수능특강 라이트 영어 · 영어독해 기출모음<small>수특 라이트 2권 세트 — 8,000원</small></span><span class="p">각 5,000원</span></li>
+            <li><span class="n">올림포스 1 · 올림포스 2 기출모음<small>올림포스 2권 세트 — 8,000원</small></span><span class="p">각 5,000원</span></li>
+            <li><span class="n">올림포스 1·2 내용정리 · 워크북<small>판매 중</small></span><span class="p">가격 문의</span></li>
+            <li><span class="n">2025 고1·고2 3·6·9·10월 학평 기출 · 정답해설<small>네이버 카페 「무료 자료실」에 공개</small></span><span class="p free">무료</span></li>
+          </ul>
+          <div class="svc-links">
+            <a class="svc-link all" href="https://cafe.naver.com/bugissam" target="_blank" rel="noopener noreferrer">카페에서 구매·문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+            <a class="svc-link" href="https://kmong.com/@성림미디어콘텐츠" target="_blank" rel="noopener noreferrer">크몽에서 구매 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+            <a class="svc-link" href="https://m.blog.naver.com/PostView.naver?blogId=maceng33&amp;logNo=224540613301&amp;navType=by" target="_blank" rel="noopener noreferrer">공지 원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+          </div>
+        </article>
+        <article class="svc" aria-labelledby="svcMakeT">
+          <p class="svc-k">1인원장 · 소규모 학원 맞춤 서비스</p>
+          <h3 class="svc-t" id="svcMakeT">학원 이름을 입힌 교재와 판서 프로그램</h3>
+          <ul class="svc-items">
+            <li><b>영어교재 맞춤제작</b><span>학교 프린트 · 교과서 본문을 보내면 학원 이름과 로고를 넣은 인쇄용 PDF로 만들어 드립니다. 본문 분석 · 학생 워크북 · 단어장/시험지 · 예상문제/서술형 · 선지별 근거 해설지까지.</span></li>
+            <li><b>부키 판서</b><span>교재 PDF · 이미지 위에 바로 판서하는 윈도우 프로그램. 펜 · 형광펜 · 지우개 · 포인터 · 캡처로 새 칠판 · 필기 포함 PDF 저장 · 수업 화면 녹화 · 1회 구매로 PC 2대 인증.</span></li>
+          </ul>
+          <div class="svc-links">
+            <a class="svc-link all" href="https://m.blog.naver.com/PostView.naver?blogId=maceng33&amp;logNo=224527619595&amp;navType=by" target="_blank" rel="noopener noreferrer">맞춤 서비스 안내 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="sec" aria-labelledby="chTitle">
       <div class="sec-head">
         <h2 id="chTitle">채널과 영상</h2>
@@ -425,8 +498,38 @@ img{max-width:100%}
           <span class="m">교재 안내 · 구매 문의 · 새 소식</span>
           <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>
         </a>
+        <a class="chcard" href="https://m.blog.naver.com/maceng33" target="_blank" rel="noopener noreferrer">
+          <span class="k">네이버 블로그</span>
+          <span class="t">성림 블로그</span>
+          <span class="m">교재 소식 · 기출 공지 · 입시·학습 칼럼</span>
+          <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+        </a>
+        <a class="chcard" href="https://kmong.com/@성림미디어콘텐츠" target="_blank" rel="noopener noreferrer">
+          <span class="k">크몽</span>
+          <span class="t">성림미디어콘텐츠</span>
+          <span class="m">문법 패턴 · 서술형 · 기출 전자책 구매</span>
+          <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+        </a>
+        <a class="chcard" href="https://youtu.be/H6d_RRu2Wn8" target="_blank" rel="noopener noreferrer">
+          <span class="k">유튜브 대표 영상</span>
+          <span class="t">부기쌤영어 소개</span>
+          <span class="m">숲을 보는 시리즈 · 패턴북 · 맞춤제작</span>
+          <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+        </a>
+        <a class="chcard" href="https://youtube.com/shorts/YR_jk3dMvyE" target="_blank" rel="noopener noreferrer">
+          <span class="k">유튜브 쇼츠</span>
+          <span class="t">독해 숙제 · 문법 숙제, 이렇게 하면 실력이 오릅니다</span>
+          <span class="m">부기쌤영어 숙제 방법 · 2편</span>
+          <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+        </a>
       </div>
-      <p class="chmore">그 밖의 채널 — 인스타그램 @bookissam_english · 크몽 성림미디어콘텐츠 · 래피드(판매 중) · 그로블(판매 중)</p>
+      <nav class="chlinks" aria-label="유튜브 쇼츠 더 보기">
+        <span class="chlinks-k">유튜브 쇼츠 더 보기</span>
+        <a href="https://youtube.com/shorts/YR_jk3dMvyE" target="_blank" rel="noopener noreferrer">숙제 방법 ① <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+        <a href="https://youtube.com/shorts/8Z3WuNXAM5w" target="_blank" rel="noopener noreferrer">숙제 방법 ② <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+        <a href="https://youtube.com/shorts/OZKDgOij05M" target="_blank" rel="noopener noreferrer">꼭 외워야 할 숙어 DAY 11 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+      </nav>
+      <p class="chmore">그 밖의 채널 — 인스타그램 @bookissam_english · 래피드(판매 중) · 그로블(판매 중)</p>
     </section>
   </main>
   </div>
